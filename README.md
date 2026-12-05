@@ -5,11 +5,6 @@ Object detection model that finds faces and classifies them as **with_mask**,
 (TensorFlow Object Detection API) on a Kaggle dataset, then exported as a
 **SavedModel** and a **TFLite** model for inference.
 
-Project done as part of the *Object Detection using TensorFlow* program at Coincent.AI (Jul-Aug 2025).
-
-| SavedModel | TFLite |
-|---|---|
-| ![savedmodel](assets/result_savedmodel.jpg) | ![tflite](assets/result_tflite.jpg) |
 
 ## Highlights
 - Fine-tuned **EfficientDet-D0** (COCO-pretrained) for 3 classes
@@ -33,22 +28,7 @@ Longer training, more data and augmentation would be the next steps.
 853 images with Pascal VOC XML annotations (CC0 license).
 Split used: 683 train images (3,343 boxes) and 170 validation images (726 boxes).
 
-## Repository layout
-```
-scripts/
-  voc_to_coco.py          VOC XML -> COCO JSON (+ train/val split, label_map.pbtxt)
-  create_tfrecord.py      COCO JSON + images -> TFRecord
-  make_pipeline_config.py patch EfficientDet-D0 pipeline.config for 3 classes
-  convert_tflite.py       SavedModel -> TFLite
-  infer_saved_model.py    inference with SavedModel (image or webcam)
-  infer_tflite.py         inference with TFLite (image or webcam)
-  patch_tf_slim.py        compatibility patch for newer TensorFlow (see Troubleshooting)
-notebooks/FaceMask_Demo.ipynb   Colab demo using the trained model (no training needed)
-models/                   put model.tflite here
-assets/                   sample results
-```
-
-## Quick demo (no training)
+## demo 
 1. Open `notebooks/FaceMask_Demo.ipynb` in Google Colab.
 2. Put `exported.zip` (the exported SavedModel) in your Google Drive folder `MyDrive/facemask`.
 3. Run the cells, upload a photo and see the detections.
